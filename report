@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSA HAP Notes 监控看板</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; border-radius: 12px; padding: 25px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .stat-card .value { font-size: 2.5em; font-weight: bold; color: #667eea; }
+        .section { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .section h2 { margin-bottom: 20px; color: #444; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e9ecef; }
+        th { background: #f8f9fa; font-weight: 600; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; }
+        .badge-DS { background: #e3f2fd; color: #1976d2; }
+        .badge-CP { background: #e8f5e9; color: #388e3c; }
+        .tag { background: #667eea; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75em; margin: 2px; display: inline-block; }
+        .footer { text-align: center; padding: 30px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 NSA HAP Notes 监控看板</h1>
+        <p>型号: HRS290P5FSE | 最后更新: 2026-03-04</p>
+    </div>
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card"><div class="value">7</div><div class="label">总案例数</div></div>
+            <div class="stat-card"><div class="value">11</div><div class="label">抱怨记录数</div></div>
+            <div class="stat-card"><div class="value">5</div><div class="label">问题类型数</div></div>
+            <div class="stat-card"><div class="value">6</div><div class="label">涉及州/省数</div></div>
+        </div>
+        <div class="section">
+            <h2>🔥 问题类型排行</h2>
+            <table>
+                <tr><th>排名</th><th>问题类型</th><th>次数</th></tr>
+                <tr><td>1</td><td>制冰/出冰故障</td><td>6</td></tr>
+                <tr><td>2</td><td>制冷问题</td><td>2</td></tr>
+                <tr><td>3</td><td>开关/控制故障</td><td>1</td></tr>
+                <tr><td>4</td><td>门的问题</td><td>1</td></tr>
+                <tr><td>5</td><td>噪音</td><td>1</td></tr>
+            </table>
+        </div>
+        <div class="section">
+            <h2>📋 案例详情</h2>
+            <table>
+                <tr><th>Case ID</th><th>客户</th><th>位置</th><th>状态</th><th>问题</th></tr>
+                <tr><td>H4187575</td><td>richard Cole</td><td>Evans, LA</td><td><span class="badge badge-DS">已派工</span></td><td><span class="tag">制冰故障</span></td></tr>
+                <tr><td>H4187475</td><td>jessed morales</td><td>Louisville, KY</td><td><span class="badge badge-DS">已派工</span></td><td><span class="tag">制冰故障</span></td></tr>
+                <tr><td>H4187401</td><td>Terry Mcgiboney</td><td>Calera, AL</td><td><span class="badge badge-CP">已完成</span></td><td><span class="tag">制冰故障</span></td></tr>
+                <tr><td>H4187354</td><td>linda banks</td><td>Tyner, KY</td><td><span class="badge badge-DS">已派工</span></td><td><span class="tag">制冷问题</span></td></tr>
+                <tr><td>H4187309</td><td>Jackie Cruz</td><td>Streetsboro, OH</td><td><span class="badge badge-CP">已完成</span></td><td><span class="tag">制冷问题</span></td></tr>
+                <tr><td>H4187279</td><td>Ana Rimer</td><td>Winnetka, CA</td><td><span class="badge badge-DS">已派工</span></td><td><span class="tag">门的问题</span></td></tr>
+                <tr><td>H4187260</td><td>Beatrice Andrade</td><td>PEORIA, IL</td><td><span class="badge badge-DS">已派工</span></td><td><span class="tag">制冰故障</span></td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="footer"><p>NSA HAP Notes 监控系统</p></div>
+</body>
+</html>
